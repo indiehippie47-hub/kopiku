@@ -4,6 +4,9 @@ Modul ini sengaja hanya mengambil data mentah dari Overpass lalu menormalkannya
 ke bentuk yang dipakai KopiKu. Pencocokan duplikat dan penyimpanan ada di
 `app.discovery` / router discovery.
 """
+import logging
+logger = logging.getLogger(__name__)
+
 from __future__ import annotations
 
 import math
@@ -332,8 +335,14 @@ def fetch_cafes(bbox: BBox) -> tuple[list[dict], bool]:
         _cache_put(key, items)
         return items, False
 
+        logger.error(
+        "Semua endpoint Overpass gagal. Detail: %s",
+        " | ".join(errors) if errors else "Tidak ada detail error"
+    )
+
     if any("rate limit" in e for e in errors):
         raise OsmError("Overpass sedang membatasi permintaan (rate limit). Coba lagi sebentar.")
+
     raise OsmError(
         "Server Overpass sedang sibuk atau tidak bisa dihubungi. "
         "Coba lagi beberapa menit lagi."
