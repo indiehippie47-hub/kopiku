@@ -1,0 +1,29 @@
+# PostgreSQL lokal untuk pengembangan KopiKu (referensi Docker).
+# Catatan: Proyek ini menggunakan PostgreSQL 18.1 portable di `.postgres/` (bukan Docker).
+# Jika ingin pakai Docker, ganti image ke `postgres:18-alpine` dan pastikan port 5432 bebas.
+#
+# Jalankan: docker compose up -d db
+# Hentikan: docker compose down            (data tetap tersimpan di volume)
+# Hapus data: docker compose down -v
+
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: kopiku-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kopiku
+      POSTGRES_USER: kopiku
+      POSTGRES_PASSWORD: kopiku
+    ports:
+      - "5432:5432"
+    volumes:
+      - kopiku_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kopiku -d kopiku"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kopiku_pgdata:
