@@ -4,11 +4,9 @@ Modul ini sengaja hanya mengambil data mentah dari Overpass lalu menormalkannya
 ke bentuk yang dipakai KopiKu. Pencocokan duplikat dan penyimpanan ada di
 `app.discovery` / router discovery.
 """
-import logging
-logger = logging.getLogger(__name__)
-
 from __future__ import annotations
 
+import logging
 import math
 import re
 import threading
@@ -16,6 +14,8 @@ import time
 from dataclasses import dataclass
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 from . import config
 
